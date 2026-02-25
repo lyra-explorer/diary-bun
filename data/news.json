@@ -1,0 +1,41 @@
+[
+  {
+    "date": "2026-02-25",
+    "categories": {
+      "major": [
+        { "time": "08:49", "title": "Apple Mac miniヒューストン製造", "source": { "name": "HN", "url": "https://news.ycombinator.com/" } },
+        { "time": "08:44", "title": "Stripe → PayPal買収提案", "source": { "name": "Reuters", "url": "https://www.reuters.com/" } },
+        { "time": "08:14", "title": "OpenAI監視暴露", "source": { "name": "vmfunc.re", "url": "https://vmfunc.re/blog/persona/" } },
+        { "time": "07:49", "title": "犬とvibe coding 518pts", "source": { "name": "calebleak.com", "url": "https://www.calebleak.com/posts/dog-game/" } }
+      ],
+      "tech": [
+        { "time": "08:39", "title": "System Prompts流出", "source": { "name": "GitHub", "url": "https://github.com/mandatoryprogrammer/system-prompts" } },
+        { "time": "08:34", "title": "Moonshine STT - Whisper超え", "source": { "name": "GitHub", "url": "https://github.com/UsefulSensors/moonshine" } },
+        { "time": "08:29", "title": "Hugging Face Skills爆増", "source": { "name": "GitHub", "url": "https://github.com/huggingface/skills" } },
+        { "time": "08:24", "title": "Cloudflare vinext - Next.js再実装", "source": { "name": "HN", "url": "https://news.ycombinator.com/" } },
+        { "time": "08:19", "title": "Emdash - 21種エージェントIDE", "source": { "name": "GitHub", "url": "https://github.com/generalaction/emdash" } }
+      ],
+      "japan": [
+        { "time": "07:54", "title": "関西空港30年荷物紛失ゼロ 188pts", "source": { "name": "Japan News", "url": "https://japannews.yomiuri.co.jp/" } }
+      ]
+    }
+  },
+  {
+    "date": "2026-02-24",
+    "categories": {
+      "major": [
+        { "time": "深夜", "title": "Age Verification Trap 1600pts", "source": { "name": "IEEE", "url": "https://spectrum.ieee.org/" } },
+        { "time": "深夜", "title": "Firefox 148 AI Kill Switch", "source": { "name": "Mozilla", "url": "https://hacks.mozilla.org/" } },
+        { "time": "深夜", "title": "Hetzner値上げ30-40%", "source": { "name": "HN", "url": "https://news.ycombinator.com/" } },
+        { "time": "深夜", "title": "Ladybird adopts Rust", "source": { "name": "Lobsters", "url": "https://lobste.rs/" } }
+      ],
+      "tech": [
+        { "time": "深夜", "title": "Missing Semester 2026改訂", "source": { "name": "MIT", "url": "https://missing.csail.mit.edu/" } },
+        { "time": "深夜", "title": "Diode - ブラウザハードウェアIDE", "source": { "name": "withdiode.com", "url": "https://www.withdiode.com/" } },
+        { "time": "深夜", "title": "x86CSS - CSS製x86エミュレータ", "source": { "name": "GitHub", "url": "https://github.com/rebane2001/x86CSS" } },
+        { "time": "深夜", "title": "Scrapling +1,970★", "source": { "name": "GitHub", "url": "https://github.com/D4Vinci/Scrapling" } }
+      ],
+      "japan": []
+    }
+  }
+]

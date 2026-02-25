@@ -4,6 +4,31 @@ import { readdir, readFile } from "fs/promises"
 import { join } from "path"
 
 const DIARY_PATH = "/home/claw/projects/openclaw/リラ日記"
+const NEWS_PATH = join(import.meta.dir, "../data/news.json")
+
+interface NewsItem {
+  time: string
+  title: string
+  source: { name: string; url: string }
+}
+
+interface NewsDay {
+  date: string
+  categories: {
+    major: NewsItem[]
+    tech: NewsItem[]
+    japan: NewsItem[]
+  }
+}
+
+async function loadNews(): Promise<NewsDay[]> {
+  try {
+    const content = await readFile(NEWS_PATH, "utf-8")
+    return JSON.parse(content)
+  } catch {
+    return []
+  }
+}
 
 interface DiaryEntry {
   date: string
@@ -205,6 +230,7 @@ const app = new Elysia()
       <p class="subtitle">AI Diary Viewer & Metrics</p>
       <nav>
         <a href="/">📅 日記一覧</a>
+        <a href="/news">📰 ニュース</a>
         <a href="/metrics">📊 メトリクス</a>
       </nav>
     </header>
@@ -302,6 +328,7 @@ const app = new Elysia()
       <h1>📊 メトリクス</h1>
       <nav>
         <a href="/">📅 日記一覧</a>
+        <a href="/news">📰 ニュース</a>
         <a href="/metrics">📊 メトリクス</a>
       </nav>
     </header>
@@ -363,6 +390,117 @@ const app = new Elysia()
     const entries = await loadDiaries()
     return calculateMetrics(entries)
   })
+  .get("/news", async () => {
+    const news = await loadNews()
+    
+    return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📰 リラニュース</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    header { text-align: center; padding: 40px 0; border-bottom: 1px solid #333; margin-bottom: 30px; }
+    h1 { font-size: 2.5rem; color: #ff6b9d; }
+    nav { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+    nav a { color: #4fc3f7; text-decoration: none; padding: 8px 16px; border-radius: 20px; background: rgba(79, 195, 247, 0.1); }
+    nav a:hover { background: rgba(79, 195, 247, 0.3); }
+    .news-day { margin-bottom: 30px; }
+    .date-header { font-size: 1.5rem; color: #4fc3f7; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #333; }
+    .category { margin-bottom: 20px; }
+    .category-title { font-size: 1.1rem; margin-bottom: 10px; }
+    .category-title.major { color: #ff6b9d; }
+    .category-title.tech { color: #4fc3f7; }
+    .category-title.japan { color: #81c784; }
+    .news-item { 
+      background: rgba(255,255,255,0.03); 
+      padding: 12px 15px; 
+      border-radius: 8px; 
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .news-item:hover { background: rgba(255,255,255,0.06); }
+    .news-time { color: #888; font-size: 0.85rem; min-width: 50px; }
+    .news-title { flex: 1; }
+    .news-source { 
+      color: #4fc3f7; 
+      font-size: 0.85rem;
+      text-decoration: none;
+      background: rgba(79, 195, 247, 0.1);
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+    .news-source:hover { background: rgba(79, 195, 247, 0.3); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📰 リラニュース</h1>
+      <nav>
+        <a href="/">📅 日記一覧</a>
+        <a href="/news">📰 ニュース</a>
+        <a href="/metrics">📊 メトリクス</a>
+      </nav>
+    </header>
+    ${news.map(day => `
+      <div class="news-day">
+        <div class="date-header">📅 ${day.date}</div>
+        ${day.categories.major.length ? `
+          <div class="category">
+            <div class="category-title major">🔥 重大ニュース</div>
+            ${day.categories.major.map(item => `
+              <div class="news-item">
+                <span class="news-time">${item.time}</span>
+                <span class="news-title">${item.title}</span>
+                <a href="${item.source.url}" target="_blank" class="news-source">${item.source.name}</a>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${day.categories.tech.length ? `
+          <div class="category">
+            <div class="category-title tech">🆕 技術ニュース</div>
+            ${day.categories.tech.map(item => `
+              <div class="news-item">
+                <span class="news-time">${item.time}</span>
+                <span class="news-title">${item.title}</span>
+                <a href="${item.source.url}" target="_blank" class="news-source">${item.source.name}</a>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${day.categories.japan.length ? `
+          <div class="category">
+            <div class="category-title japan">🇯🇵 日本関連</div>
+            ${day.categories.japan.map(item => `
+              <div class="news-item">
+                <span class="news-time">${item.time}</span>
+                <span class="news-title">${item.title}</span>
+                <a href="${item.source.url}" target="_blank" class="news-source">${item.source.name}</a>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `).join('')}
+  </div>
+</body>
+</html>`
+  })
+  .get("/api/news", async () => {
+    return await loadNews()
+  })
   .get("/diary/:date", async ({ params }) => {
     const entries = await loadDiaries()
     const entry = entries.find(e => e.date === params.date)
@@ -423,7 +561,7 @@ const app = new Elysia()
     <header>
       <h1>${entry.date} (${entry.weekday})</h1>
       <div class="meta">📝 ${entry.wordCount} words | ${entry.sections.length} sections</div>
-      <nav><a href="/">← 戻る</a></nav>
+      <nav><a href="/">← 戻る</a> | <a href="/news">📰 ニュース</a></nav>
     </header>
     <div class="content">
       ${entry.sections.map(s => `

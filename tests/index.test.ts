@@ -1,4 +1,5 @@
 import { describe, test, expect } from "bun:test"
+import { readFile } from "fs/promises"
 
 describe("parseDiary", () => {
   test("parses weekday from header", () => {
@@ -99,3 +100,34 @@ function parseDiary(content: string): { weekday: string; sections: Array<{ time:
 function countWords(text: string): number {
   return text.replace(/[#*`\[\]]/g, "").split(/\s+/).filter(w => w.length > 0).length
 }
+
+describe("News JSON", () => {
+  test("news.json has valid structure", async () => {
+    const content = await readFile(import.meta.dir + "/../data/news.json", "utf-8")
+    const news = JSON.parse(content)
+    
+    expect(Array.isArray(news)).toBe(true)
+    expect(news.length).toBeGreaterThan(0)
+    
+    const day = news[0]
+    expect(day.date).toBeDefined()
+    expect(day.categories).toBeDefined()
+    expect(day.categories.major).toBeDefined()
+    expect(day.categories.tech).toBeDefined()
+    expect(day.categories.japan).toBeDefined()
+  })
+
+  test("news items have required fields", async () => {
+    const content = await readFile(import.meta.dir + "/../data/news.json", "utf-8")
+    const news = JSON.parse(content)
+    
+    for (const day of news) {
+      for (const item of [...day.categories.major, ...day.categories.tech, ...day.categories.japan]) {
+        expect(item.time).toBeDefined()
+        expect(item.title).toBeDefined()
+        expect(item.source.name).toBeDefined()
+        expect(item.source.url).toBeDefined()
+      }
+    }
+  })
+})
